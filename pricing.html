@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Pricing: Lomvar</title>
+<meta name="description" content="Lomvar pricing: free open-source CLI and report walkthrough, Usage Review for $1,500, Audit Sprint for $4,500 ($3,000 founding price for our first 3 Sprint customers), with a 60-day billing-only guarantee on the Sprint.">
+<style>
+:root{
+  --bg:#f7f8fa; --surface:#ffffff; --surface-2:#eef1f4; --text:#14202b; --muted:#4a5866; --border:#d3d9e0;
+  --accent:#0b6b5c; --accent-ink:#ffffff; --accent-soft:#e3f2ee; --warn:#7a4f00; --danger:#a32d2d; --info:#1f4f99;
+  --focus:#1f4f99;
+  --fs-xs:.75rem; --fs-sm:.875rem; --fs-md:1rem; --fs-lg:1.125rem; --fs-xl:1.25rem; --fs-2xl:1.5rem; --fs-3xl:2rem; --fs-4xl:2.75rem;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+  --r1:6px; --r2:10px; --r3:16px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+:root{
+  --bg:#0e1419; --surface:#161e26; --surface-2:#1d2731; --text:#e8edf2; --muted:#a3b0bd; --border:#2b3743;
+  --accent:#4fd1b5; --accent-ink:#06231d; --accent-soft:#12302b; --warn:#e0b04a; --danger:#f08a8a; --info:#8db4f0;
+  --focus:#8db4f0;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--fs-md)/1.6 var(--font);font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:var(--r1)}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);color:var(--text);padding:var(--s3) var(--s4);z-index:10}
+.skip:focus{left:var(--s4);top:var(--s4)}
+.wrap{max-width:68rem;margin:0 auto;padding:0 var(--s5)}
+header.top{border-bottom:1px solid var(--border);background:var(--surface)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding-top:var(--s4);padding-bottom:var(--s4);flex-wrap:wrap}
+.brand{font-weight:700;font-size:var(--fs-xl);color:var(--text);text-decoration:none;letter-spacing:-.01em}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:var(--s5);flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:var(--fs-sm)}
+nav a:hover{color:var(--text);text-decoration:underline}
+section{padding:var(--s8) 0;border-bottom:1px solid var(--border)}
+section:last-of-type{border-bottom:0}
+h1{font-size:var(--fs-4xl);line-height:1.1;letter-spacing:-.02em;margin:0 0 var(--s4);max-width:22ch}
+h2{font-size:var(--fs-3xl);line-height:1.2;letter-spacing:-.01em;margin:0 0 var(--s3)}
+h3{font-size:var(--fs-lg);margin:0 0 var(--s2);line-height:1.3}
+p{margin:0 0 var(--s4)}
+.lede{font-size:var(--fs-xl);color:var(--muted);max-width:44rem;line-height:1.5}
+.intro{color:var(--muted);max-width:44rem;margin-bottom:var(--s6)}
+.cta{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s5)}
+.btn{display:inline-block;padding:var(--s3) var(--s5);border-radius:var(--r2);font-weight:600;text-decoration:none;border:2px solid var(--accent);min-height:44px;line-height:1.5}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.secondary{background:transparent;color:var(--accent)}
+.btn:hover{filter:brightness(1.08)}
+.note{font-size:var(--fs-sm);color:var(--muted);margin-top:var(--s4)}
+.grid{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r3);padding:var(--s5)}
+.card p{color:var(--muted);margin:0 0 var(--s3);font-size:var(--fs-sm)}
+.card p:last-child{margin-bottom:0}
+.step-n{display:inline-flex;width:2rem;height:2rem;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;align-items:center;justify-content:center;margin-bottom:var(--s3)}
+.tag{display:inline-block;font-size:var(--fs-xs);font-weight:600;border:1px solid var(--border);border-radius:var(--r1);padding:2px var(--s2);color:var(--muted);background:var(--surface-2)}
+/* example report */
+.report{background:var(--surface);border:1px solid var(--border);border-radius:var(--r3);overflow:hidden}
+.report-head{display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;padding:var(--s4) var(--s5);background:var(--surface-2);border-bottom:1px solid var(--border);font-size:var(--fs-sm)}
+.label{font-weight:700;color:var(--warn)}
+.nums{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));padding:var(--s5)}
+.num b{display:block;font-size:var(--fs-3xl);line-height:1.2;letter-spacing:-.01em}
+.num span{font-size:var(--fs-sm);color:var(--muted)}
+.table-scroll{overflow-x:auto;padding:0 var(--s5) var(--s5)}
+table{border-collapse:collapse;width:100%;font-size:var(--fs-sm);min-width:34rem}
+caption{text-align:left;font-weight:600;padding:var(--s2) 0 var(--s3)}
+th,td{text-align:left;padding:var(--s3) var(--s3);border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.04em}
+td.r,th.r{text-align:right}
+.bar{display:block;height:8px;border-radius:4px;background:var(--surface-2);margin-top:6px;position:relative;min-width:6rem}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--accent)}
+.report-foot{padding:var(--s3) var(--s5);border-top:1px solid var(--border);font-size:var(--fs-sm);color:var(--muted)}
+/* trust */
+.trust li{margin-bottom:var(--s3)}
+.trust ul{padding-left:var(--s5);margin:0}
+/* pricing */
+.price h3{font-size:var(--fs-xl)}
+.price h4{font-size:var(--fs-sm);margin:var(--s3) 0 2px;color:var(--text)}
+.price .big{font-size:var(--fs-2xl);font-weight:700;margin:0 0 var(--s3);color:var(--text)}
+details{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);margin-bottom:var(--s3)}
+summary{cursor:pointer;padding:var(--s4) var(--s5);font-weight:600;min-height:44px}
+details p{padding:0 var(--s5);color:var(--muted)}
+code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);padding:1px 6px;border-radius:var(--r1)}
+pre{font-family:var(--mono);font-size:var(--fs-sm);background:var(--surface-2);padding:var(--s4);border-radius:var(--r2);overflow-x:auto;margin:var(--s4) 0 0}
+footer{padding:var(--s7) 0;color:var(--muted);font-size:var(--fs-sm);border-top:1px solid var(--border)}
+footer .wrap{display:flex;justify-content:space-between;gap:var(--s5);flex-wrap:wrap}
+footer ul{list-style:none;padding:0;margin:0;display:flex;gap:var(--s5);flex-wrap:wrap}
+footer address{font-style:normal}
+@media (max-width:40rem){
+  h1{font-size:var(--fs-3xl)} h2{font-size:var(--fs-2xl)} section{padding:var(--s7) 0} .lede{font-size:var(--fs-lg)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#000} header.top nav,.cta{display:none} section{padding:var(--s5) 0} a{color:#000}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Lomvar</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#plans">Plans</a></li>
+      <li><a href="#guarantee">Guarantee</a></li>
+      <li><a href="#payment">Payment</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="main">
+<section id="top">
+  <div class="wrap">
+    <h1>Pricing</h1>
+    <p class="lede">The CLI is free. If you want us to do the work, there are two fixed-price options, priced in US dollars. You pay 50% when the SOW is signed and 50% on Delivery. The Audit Sprint comes with a 60-day billing-only guarantee. The Usage Review is a diagnostic with no refund guarantee.</p>
+  </div>
+</section>
+
+<section id="plans" aria-labelledby="plans-h">
+  <div class="wrap">
+    <h2 id="plans-h">Plans</h2>
+    <p class="intro">All figures are estimates until measured on your invoices. A hosted service is planned and not available.</p>
+    <div class="grid">
+      <div class="card price">
+        <h3>Free</h3>
+        <p class="big">$0</p>
+        <h4>What you send us</h4>
+        <p>Nothing, to use the CLI. For the walkthrough, only the HTML report your team ran itself. No logs.</p>
+        <h4>What you get</h4>
+        <p>The open-source CLI, always free. A free 30-minute walkthrough of your report.</p>
+        <h4>Delivery</h4>
+        <p>A 30-minute call.</p>
+        <h4>Limits</h4>
+        <p>We see only the report, not your logs or code. Numbers are estimates, not guarantees. No refund guarantee applies, because nothing is charged.</p>
+      </div>
+      <div class="card price">
+        <h3>Usage Review</h3>
+        <p class="big">$1,500</p>
+        <h4>What you send us</h4>
+        <p>The OpenAI Usage API export for at least 14 days, grouped by model and project (and by API key if your keys are named by job), and 45 minutes of your time for a call.</p>
+        <h4>What you get</h4>
+        <p>A report with smaller-model and batch findings, a ranked action list, and a 45-minute readout. The full fee is credited toward an Audit Sprint booked within 30 days of delivery.</p>
+        <h4>Delivery</h4>
+        <p>5 business days after your data arrives.</p>
+        <h4>Guarantee</h4>
+        <p>Diagnostic. No refund guarantee. Fee credited toward a Sprint within 30 days.</p>
+        <h4>Limits</h4>
+        <p>Usage totals cannot show caching, retries, duplicates, output caps or agent loops. On usage totals the only billing-only check is batch, and it needs a project or key name that marks background work, so the savings we can prove are usually small. We sell it as a diagnostic, not a promise. We say so up front. Anthropic usage exports are not supported yet. If most of your spend is on Anthropic, you need per-call logs and the Audit Sprint.</p>
+      </div>
+      <div class="card price">
+        <h3>Audit Sprint</h3>
+        <p class="big">$4,500</p>
+        <p>List price. Founding price: $3,000 for our first 3 Sprint customers.</p>
+        <h4>What you send us</h4>
+        <p>Per-call logs for 14 or more days: a Langfuse export, raw request and response logs run through the CLI on your machine, or our JSONL format. Plus read-only access to the relevant code, or a screen-share walkthrough.</p>
+        <h4>What you get</h4>
+        <p>The full 8-check report, a code scan, and a ranked plan. We write the billing-only fixes as up to 3 pull requests covering up to 5 call-sites, by hand. For example adding prompt caching or moving a job to the batch API. Your engineers review and merge them. We never merge. Changes that could affect quality are listed with a test plan and are not shipped.</p>
+        <h4>Delivery</h4>
+        <p>10 business days.</p>
+        <h4>Guarantee</h4>
+        <p>60-day billing-only refund guarantee on the Sprint fee paid. It applies once both payments are made.</p>
+        <h4>Limits</h4>
+        <p>Pull requests cover billing-only changes. More than 3 pull requests or 5 call-sites is a new SOW. We do not replay your requests on cheaper models; that is not built yet. Savings are estimates until measured.</p>
+      </div>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="mailto:amsingh235@gmail.com?subject=Report%20walkthrough&amp;body=Roughly%20what%20is%20your%20monthly%20LLM%20API%20bill%3F%20(under%20%2410k%20%2F%20%2410-30k%20%2F%20over%20%2430k)%0AWhich%20providers%3F%0AHow%20do%20you%20log%20calls%20(Langfuse%2C%20LiteLLM%2C%20raw%20logs%2C%20none)%3F">Book a 30-minute report walkthrough</a>
+      <a class="btn secondary" href="https://github.com/lomvar/lomvar">Run the open-source CLI</a>
+    </div>
+  </div>
+</section>
+
+<section id="guarantee" aria-labelledby="guarantee-h">
+  <div class="wrap">
+    <h2 id="guarantee-h">Audit Sprint 60-day guarantee</h2>
+    <p class="intro">Applies to the Audit Sprint only. If the measured billing-only savings, at their 60-day value, are less than the Sprint fee paid ($3,000 founding or $4,500), we refund the Sprint fee in full. The Usage Review is a diagnostic with no refund guarantee. The contract (section 3 of our services agreement) holds the binding wording.</p>
+    <div class="grid">
+      <div class="card"><h3>How we measure</h3><p>The Sprint SOW names the call-sites each billing-only change applies to. Before cost is the average cost per request there in the 30 days before delivery. After cost is the average from the day your change is live until day 60. Both use the price table dated in our report. Savings = (before cost minus after cost) &times; requests per day after the change &times; 60.</p></div>
+      <div class="card"><h3>Worked example</h3><p>Before cost $0.020 per request, after cost $0.012, and 5,000 requests a day after the change: ($0.020 &minus; $0.012) &times; 5,000 &times; 60 = $2,400. On the $3,000 founding fee, we refund. At 10,000 requests a day the savings are $4,800, and we do not refund at either price.</p></div>
+      <div class="card"><h3>What this rules out</h3><p>Traffic growth or decline does not count either way, because we compare cost per request. Provider price changes and discounts do not count either way, because both periods use the same prices.</p></div>
+      <div class="card"><h3>Conditions</h3><p>You ship the recommended billing-only changes within 30 days of delivery, and you share the before and after usage export, or the CLI report on both periods, by day 75. If nothing ships, or the data does not arrive by day 75, the guarantee lapses. Applies once both payments are made. If the Delivery invoice is not paid when due, it lapses.</p></div>
+      <div class="card"><h3>Early refund at delivery</h3><p>If our own conservative billing-only estimate over 60 days is already below the Sprint fee at delivery, we say so and refund then, without waiting.</p></div>
+      <div class="card"><h3>What does not count</h3><p>Savings from changes that need a quality test, such as smaller models, output caps and step limits, never count toward the Sprint guarantee. They never count against it either.</p></div>
+    </div>
+    <p class="note">Billing-only means no change to outputs: caching, batch, retries, and duplicate requests only when temperature is 0.</p>
+  </div>
+</section>
+
+<section id="payment" aria-labelledby="payment-h">
+  <div class="wrap">
+    <h2 id="payment-h">Payment</h2>
+    <ul>
+      <li>50% when the SOW is signed. Work starts when that payment clears.</li>
+      <li>50% on Delivery, due within 15 days of the Delivery invoice.</li>
+      <li>If you cancel before your inputs arrive, we refund the deposit.</li>
+      <li>Prices are in US dollars. We invoice from India; you pay by bank transfer (details on the invoice).</li>
+      <li>Invoices are issued by Amiya Manas Singh (sole proprietor), India.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 id="faq-h">Questions</h2>
+    <details><summary>What if we cannot share logs?</summary><p>Start with the free path: run the CLI yourself and share only the report. For the Usage Review, the export holds usage totals with no prompt text. For the Audit Sprint, we prefer metadata-only exports: token counts, timings, model, call-site and hashes. You can also run the CLI on raw logs on your own machine and share the report. If you do send raw logs, we sign an NDA first, process them on the founder's machine only, and delete them within 30 days of delivery, with written confirmation. We never ask for API keys.</p></details>
+    <details><summary>What if the savings are tiny?</summary><p>On the Audit Sprint, if our own conservative billing-only estimate over 60 days is already below the Sprint fee at delivery, we tell you and refund then. If you ship the changes and the measured billing-only savings over the 60 days still fall short of the Sprint fee, we refund it in full, under the conditions above. The Usage Review has no guarantee, so it is a cheaper way to find out first, and its fee is credited toward a Sprint within 30 days. The free walkthrough lets you see a report before you pay anything.</p></details>
+    <details><summary>Can you sign our NDA or DPA?</summary><p>Yes. We have a mutual NDA template, and we can sign yours. A DPA is available on request. An NDA and DPA are signed before any raw logs are shared.</p></details>
+    <details><summary>Who does the work?</summary><p>A named founder, Amiya Manas Singh. We do not use subcontractors without your consent.</p></details>
+    <details><summary>Do you support Anthropic usage exports?</summary><p>Not yet. For Anthropic-heavy spend, we need per-call logs, which means the Audit Sprint.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <address>
+      Lomvar is operated by Amiya Manas Singh (sole proprietor), India.<br>
+      Contact: <a href="mailto:amsingh235@gmail.com">amsingh235@gmail.com</a>
+    </address>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="https://github.com/lomvar/lomvar">GitHub</a></li>
+      <li><a href="index.html#trust">Security and privacy</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
